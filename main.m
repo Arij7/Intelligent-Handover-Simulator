@@ -31,12 +31,16 @@ params = parameters();
     handover_hysteresis(rss1, rss2, position, 5);
 
 %% 7. Affichage des figures
+
 plot_topology(params);
+figTopology = gcf;
 
 plot_signal(position, rss1, rss2);
+figRSS = gcf;
 
 plot_handover(position, serving0, serving3, serving5, ...
     pos0, pos3, pos5);
+figHandover = gcf;
 
 %% 8. Affichage des resultats
 fprintf('\n===== SIMULATION HANDOVER =====\n');
@@ -55,24 +59,18 @@ fprintf('H = 5 dB : %d handover(s), position %.2f m\n', ...
 fprintf('\nSimulation terminee avec succes !\n');
 
 %% 9. Sauvegarde des figures
-if ~exist('results/figures', 'dir')
-    mkdir('results/figures');
+
+outputDir = fullfile('results', 'figures');
+
+if ~exist(outputDir, 'dir')
+    mkdir(outputDir);
 end
 
-figures = findall(0, 'Type', 'figure');
+exportgraphics(figTopology, fullfile(outputDir, 'topology.png'));
+exportgraphics(figRSS, fullfile(outputDir, 'rss_curves.png'));
+exportgraphics(figHandover, fullfile(outputDir, 'handover_comparison.png'));
 
-for k = 1:length(figures)
-    figure(figures(k));
-
-    if k == 1
-        exportgraphics(gcf, 'results/figures/topology.png');
-    elseif k == 2
-        exportgraphics(gcf, 'results/figures/rss_curves.png');
-    elseif k == 3
-        exportgraphics(gcf, 'results/figures/handover_comparison.png');
-    end
-end
-
+fprintf('\nFigures sauvegardees correctement.\n');
 %% 10. Creation du tableau comparatif
 
 Scenario = ["Sans hysteresis"; "H = 3 dB"; "H = 5 dB"];
