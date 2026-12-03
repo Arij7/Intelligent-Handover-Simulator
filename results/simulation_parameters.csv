@@ -1,0 +1,12 @@
+Parameter,Value,Unit
+Position BS1,0,m
+Position BS2,1000,m
+Position initiale UE,0,m
+Position finale UE,1000,m
+Vitesse UE,20,m/s
+Pas de simulation,0.1,s
+Frequence,2,GHz
+Puissance emission,43,dBm
+Exposant propagation,3.5,-
+Distance de reference,1,m
+Duree simulation,50,s
