@@ -11,11 +11,16 @@ subplot(3,1,1);
 
 stairs(position, serving_cell_noH, 'b', 'LineWidth', 2);
 hold on;
-xline(positions_noH, '--r', 'Handover');
-title('Handover sans hysteresis (H = 0 dB)');
+
+xline(positions_noH(1), '--r', ...
+    sprintf('Handover : %.0f m', positions_noH(1)), ...
+    'LineWidth', 1.5);
+
+title('Sans hysteresis (H = 0 dB)');
 ylabel('Cellule servante');
 yticks([1 2]);
 yticklabels({'BS1','BS2'});
+ylim([0.8 2.2]);
 grid on;
 hold off;
 
@@ -24,11 +29,16 @@ subplot(3,1,2);
 
 stairs(position, serving_cell_H3, 'g', 'LineWidth', 2);
 hold on;
-xline(positions_H3, '--r', 'Handover');
-title('Handover avec hysteresis (H = 3 dB)');
+
+xline(positions_H3(1), '--r', ...
+    sprintf('Handover : %.0f m', positions_H3(1)), ...
+    'LineWidth', 1.5);
+
+title('Avec hysteresis (H = 3 dB)');
 ylabel('Cellule servante');
 yticks([1 2]);
 yticklabels({'BS1','BS2'});
+ylim([0.8 2.2]);
 grid on;
 hold off;
 
@@ -37,15 +47,20 @@ subplot(3,1,3);
 
 stairs(position, serving_cell_H5, 'm', 'LineWidth', 2);
 hold on;
-xline(positions_H5, '--r', 'Handover');
-title('Handover avec hysteresis (H = 5 dB)');
+
+xline(positions_H5(1), '--r', ...
+    sprintf('Handover : %.0f m', positions_H5(1)), ...
+    'LineWidth', 1.5);
+
+title('Avec hysteresis (H = 5 dB)');
 xlabel('Position du UE (m)');
 ylabel('Cellule servante');
 yticks([1 2]);
 yticklabels({'BS1','BS2'});
+ylim([0.8 2.2]);
 grid on;
 hold off;
 
-sgtitle('Comparaison des decisions de Handover');
+sgtitle('Comparaison des decisions de handover');
 
 end

@@ -1,24 +1,29 @@
 function plot_topology(params)
-% PLOT_TOPOLOGY - Representation des deux cellules et du terminal mobile
 
 figure;
 hold on;
 
-% Positions des stations de base
 BS1 = params.BS1_position;
 BS2 = params.BS2_position;
 
-% Tracer les deux stations
+% Stations de base
 plot(BS1, 0, 'b^', 'MarkerSize', 12, 'MarkerFaceColor', 'b');
 plot(BS2, 0, 'r^', 'MarkerSize', 12, 'MarkerFaceColor', 'r');
 
-% Representer les zones de couverture simplifiees
+% Frontiere indicative
 xline((BS1 + BS2)/2, '--k', 'Frontiere indicative');
 
-% Tracer la trajectoire du terminal
-plot([params.UE_start params.UE_end], [1 1], 'k-', 'LineWidth', 2);
+% Trajectoire du terminal
+plot([params.UE_start params.UE_end], [1 1], ...
+    'k-', 'LineWidth', 2);
 
-% Ajouter les etiquettes
+% Direction du deplacement
+plot([200 700], [1.5 1.5], 'g-', 'LineWidth', 2);
+
+plot(700, 1.5, 'g>', 'MarkerSize', 12, ...
+    'MarkerFaceColor', 'g', 'MarkerEdgeColor', 'g');
+
+% Annotations
 text(BS1, -0.3, 'BS1');
 text(BS2, -0.3, 'BS2');
 text(params.UE_start, 1.2, 'Depart UE');
@@ -28,7 +33,7 @@ xlabel('Position (m)');
 ylabel('Representation');
 title('Topologie du reseau et trajectoire du terminal');
 
-xlim([params.BS1_position-100 params.BS2_position+100]);
+xlim([BS1-100 BS2+100]);
 ylim([-1 2]);
 
 grid on;
