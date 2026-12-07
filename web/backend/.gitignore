@@ -1,0 +1,23 @@
+# Environnement virtuel et dependances installees
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Configuration locale (peut contenir des chemins personnels)
+.env
+
+# Fichiers temporaires et journaux
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

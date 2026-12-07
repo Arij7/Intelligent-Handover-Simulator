@@ -1,0 +1,8 @@
+# Dependances web du backend (Python 3.10 a 3.14).
+# pydantic >= 2.12 est necessaire pour Python 3.14 ; fastapi >= 0.120 et uvicorn >= 0.38 le supportent.
+#
+# MATLAB n'est PAS une dependance Python : le backend lance matlab.exe -batch (aucun paquet a installer).
+fastapi>=0.120,<1.0
+uvicorn>=0.38,<1.0
+pydantic>=2.12,<3.0
+python-dotenv>=1.0,<2.0
